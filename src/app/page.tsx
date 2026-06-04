@@ -83,6 +83,7 @@ export default function Home() {
         throw new Error("Server responded with an error.");
       }
 
+
       const data: ClassificationResult = await res.json();
       setResult(data);
     } catch {
