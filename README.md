@@ -23,7 +23,10 @@ See Preview [here](#preview)
     - Add the following environment variables:
       - `OPENROUTER_API_KEY`: Your OpenRouter API key
       - `OPENROUTER_MODEL`: Choose a fee model from [OpenRouter](https://openrouter.ai/models?max_price=0&output_modalities=text)
+      - `GEMINI_API_KEY`: Your Gemini API key (if you want to use Gemini as the default model)
+      - `GEMINI_MODEL`: You can choose a model from [Gemini](https://aistudio.google.com/)
 4. Run the application
+5. If the `GEMINI_API_KEY` and `GEMINI_MODEL` environment variables are not set, the application will use the `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` environment variables as a fallback option.
 ```bash
 git clone https://github.com/hassanrazadev/ai-ticket-classifier.git
 cd ai-ticket-classifier

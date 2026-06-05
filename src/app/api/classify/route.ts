@@ -1,4 +1,5 @@
 import {NextRequest} from "next/server";
+import {generateAiResponse} from "@/services/ai";
 
 // ---------------------------------------------------------------------------
 // Mock classifier — replace with a real AI call (e.g. OpenAI, Anthropic, etc.)
@@ -16,6 +17,22 @@ function makePrompt(message: string) {
    "estimated_resolution_time": 1 business day}. Now, classify the following message: ${message}`;
 }
 
+function extractJson(text: string) {
+    try {
+        // First try parsing directly
+        return JSON.parse(text);
+    } catch {}
+
+    // gemini returns in markdown style json
+    const match = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
+
+    if (!match) {
+        throw new Error('No JSON found');
+    }
+
+    return JSON.parse(match[1]);
+}
+
 export async function POST(request: NextRequest) {
     try {
         const body = await request.json();
@@ -30,26 +47,9 @@ export async function POST(request: NextRequest) {
 
         const prompt = makePrompt(message.trim());
 
-        const result = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-                Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                model: process.env.OPENROUTER_MODEL,
-                messages: [
-                    {
-                        role: 'user',
-                        content: prompt,
-                    },
-                ],
-                max_tokens: 1024,
-            }),
-        });
+        const result = await generateAiResponse(prompt);
 
-        const data = await result.json();
-        const response = JSON.parse(data.choices[0].message.content);
+        const response = extractJson(result);
 
         if (response) {
             return Response.json(response, {status: 200});
