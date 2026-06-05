@@ -40,6 +40,7 @@ npm run dev
 3. View the classification results
 
 ## Preview
+<img src="public/preview4.png" alt="Preview Image 4">
 <img src="public/preview1.png" alt="Preview Image 1">
 <img src="public/preview2.png" alt="Preview Image 2">
 <img src="public/preview3.png" alt="Preview Image 3">
